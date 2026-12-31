@@ -189,3 +189,4 @@
 * Fix JustClick provider: it now uses the saved card brand
 * Security: mask card data and credentials in the log and stop logging the OAuth client secret
 * Fix the log being written with the "Debug" option disabled
+* Fix translations being loaded before the init action on the admin (privacy class)

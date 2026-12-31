@@ -291,9 +291,13 @@ function wc_braspag_init()
 		public function init(): void
 		{
 			if (is_admin()) {
-				require_once WC_BRASPAG_PLUGIN_PATH . '/includes/admin/class-wc-braspag-privacy.php';
 				require_once WC_BRASPAG_PLUGIN_PATH . '/includes/admin/class-wc-braspag-customer-seller-attributes.php';
 				require_once WC_BRASPAG_PLUGIN_PATH . '/includes/admin/class-wc-braspag-admin-notices.php';
+
+				// A classe de privacidade traduz textos no construtor: só carregar no init.
+				add_action('init', function () {
+					require_once WC_BRASPAG_PLUGIN_PATH . '/includes/admin/class-wc-braspag-privacy.php';
+				});
 			}
 
 			// Load Core includes
